@@ -33,15 +33,31 @@ router.get("/new",(req,res)=>{
 router.get("/:id",wrapAsync(async(req,res)=>{
     let {id}=req.params;
     let listingdata= await Listing.findById(id).populate("reviews");
+    if(!listingdata){
+        req.flash("error","Listing you requested for does not exist!");
+        res.redirect("/listings");
+    }
+    else{
     console.log(listingdata);
     res.render("listings/show.ejs",{listingdata});
+    }
+
 }));
 
-
+// edit route
 router.get("/:id/edit",wrapAsync(async(req,res)=>{
     let {id}=req.params;
     const listing=await Listing.findById(id);
-    res.render("listings/edit.ejs",{listing});
+
+     if(!listing){
+        req.flash("error","Listing you requested for does not exist!");
+        res.redirect("/listings");
+    }
+    else{
+ res.render("listings/edit.ejs",{listing});
+    }
+    
+   
 }));
 
 // create route
@@ -55,6 +71,7 @@ router.post("/",validateListing,
    
     const newListing= new Listing(req.body.listing);
     await newListing.save();
+    req.flash("success","New listing Created!");
     res.redirect("/listings");
 
     // if(!newListing.description){
@@ -90,13 +107,14 @@ router.put("/:id",
     
     // 2. Perform the update on basic text fields first
     let listing = await Listing.findByIdAndUpdate(id, updateData, { new: true });
+
     
     // 3. Handle the image object update safely
     if (image && image.url && image.url.trim() !== "") {
         listing.image = { url: image.url };
         await listing.save();
     }
-    
+    req.flash("success","Listing updated!!");
     // 4. Redirect to the show page cleanly
     res.redirect(`/listings/${id}`);
 }));
@@ -105,6 +123,7 @@ router.put("/:id",
 router.delete("/:id",wrapAsync(async(req,res)=>{
     let {id}=req.params;
     let deletedListing=await Listing.findByIdAndDelete(id);
+    req.flash("success","Listing deleted!");
     console.log(deletedListing);
     res.redirect("/listings");
 })

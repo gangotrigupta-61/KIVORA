@@ -13,11 +13,19 @@ const {listingSchema,reviewSchema}=require("./schema.js");
 // const Listing=require("./models/listing.js");
 // const Review = require("./models/review.js");
 
-const listing=require("./routes/listing.js");
-const review=require("./routes/review.js");
+const listingRouter=require("./routes/listing.js");
+const reviewRouter=require("./routes/review.js");
+const userRouter=require("./routes/user.js");
+
 const methodOverride=require("method-override");
 const session = require("express-session");
 const flash=require("connect-flash");
+
+//Authentication 
+const passport=require("passport");
+const LocalStrategy=require("passport-local");
+const User=require("./models/user.js");
+
 
 app.use(methodOverride("_method"));
 app.engine("ejs",ejsMate);
@@ -57,14 +65,31 @@ app.get("/",(req,res)=>{
 app.use(session(sessionOptions));
 app.use(flash());
 
+app.use(passport.initialize());
+app.use(passport.session());
+passport.use(new LocalStrategy(User.authenticate()));
+
+// To serialize users into the session= store all activities of user related to session so that didn't login again and again.
+passport.serializeUser(User.serializeUser());
+
+// To deserialize users into the session= once session got ended, we delete it.
+passport.deserializeUser(User.deserializeUser());
+
 app.use((req,res,next)=>{
     res.locals.success=req.flash("success");
     res.locals.error=req.flash("error");
-
     // console.log(res.locals.success);
-    
     next();
 });
+
+// app.get("/demouser",async(req,res)=>{
+//     let fakeuser=new User({
+//         email:"student@gmail.com",
+//         username:"delta-student",
+//     });
+//     let registeredUser=await User.register(fakeuser,"helloworld");
+//     res.send(registeredUser);
+// });
 
 
 
@@ -79,8 +104,9 @@ app.use((req,res,next)=>{
 //     res.send("testroute");
 // });
 
-app.use("/listings",listing);
-app.use("/listings/:id/reviews",review);
+app.use("/listings",listingRouter);
+app.use("/listings/:id/reviews",reviewRouter);
+app.use("/",userRouter);
 
 // custom error handler
 // app.use((err,req,res,next)=>{

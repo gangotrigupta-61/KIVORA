@@ -10,7 +10,7 @@ router.get("/signup",(req,res)=>{
 
 router.post("/signup",wrapAsync(async(req,res)=>{
   try{
-     let {username,email,password}=req.body;
+   let {username,email,password}=req.body;
    const newUser=new User({email,username});
    const registeredUser=await User.register(newUser,password);
    console.log(registeredUser);
@@ -32,6 +32,16 @@ router.post("/login",passport.authenticate("local",{failureRedirect:"/login",fai
 async(req,res)=>{
    req.flash("success","Welcome back to Wanderlust! You are logged in!");
    res.redirect("/listings");
+});
+
+router.get("/logout",(req,res,next)=>{
+   req.logout((err)=>{
+      if(err){
+        return next(err);
+      }
+      req.flash("success","you are logged out!");
+      res.redirect("/listings");
+   })
 });
 
 

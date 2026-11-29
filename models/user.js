@@ -6,6 +6,8 @@ const userSchema = new Schema({
         type:String,
         required:true,
     },
+
+    // username and password are provided by passport bydefault
 });
 
 userSchema.plugin(passportLocalMongoose.default);

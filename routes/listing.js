@@ -35,7 +35,7 @@ router.get("/new",isLoggedIn,(req,res)=>{
 // Show Route
 router.get("/:id",wrapAsync(async(req,res)=>{
     let {id}=req.params;
-    let listingdata= await Listing.findById(id).populate("reviews");
+    let listingdata= await Listing.findById(id).populate("reviews").populate("owner");
     if(!listingdata){
         req.flash("error","Listing you requested for does not exist!");
         res.redirect("/listings");
@@ -76,6 +76,8 @@ router.post("/",
     // }
 
     const newListing= new Listing(req.body.listing);
+    newListing.owner=req.user._id;
+
     await newListing.save();
     req.flash("success","New listing Created!");
     res.redirect("/listings");

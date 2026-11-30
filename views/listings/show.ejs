@@ -10,18 +10,18 @@
   <div class="card-body">
     <p class="card-text">
           <!-- <b> <%= listingdata.title %> </b><br> -->
-           <br>
-          <%= listingdata.description %> <br>
-          &#8377;<%= listingdata.price.toLocaleString("en-IN") %> <br>
-          <%= listingdata.location %>   <br>
-          <%= listingdata.country %>    <br>
-    </p>
+           OwnedBy: <i><%= listingdata.owner.username %></i>
+           </p>
+            <p class="card-text"> <%= listingdata.description %> </p>   
+         <p class="card-text"> &#8377;<%= listingdata.price.toLocaleString("en-IN") %> </p>
+         <p class="card-text"><%= listingdata.location %> </p>
+         <p class="card-text"> <%= listingdata.country %> </p>
   </div>
  </div>
  </div>
 
  <div class="row">
-  <div class="col-6 offset-3 mt-3">
+  <div class="col-6 offset-3">
     <div class="btns mb-5">
      <a href="/listings/<%=listingdata._id%>/edit" class="btn btn-dark add-btn">Edit</a>
 

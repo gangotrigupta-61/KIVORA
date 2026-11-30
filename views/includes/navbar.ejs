@@ -1,12 +1,14 @@
-<nav class="navbar navbar-expand-sm sticky-top navbar-light  border-bottom  bg-body-light">
+<nav class="navbar navbar-expand-md sticky-top border-bottom  bg-body-light">
   <div class="container-fluid">
-  <a class="navbar-brand" href="/"><i class="fa-solid fa-compass"></i></a>
+  <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
    <button 
    class="navbar-toggler" 
    type="button"
     data-bs-toggle="collapse" 
-    data-bs-target="#navbarNavAltMarkup" > 
+    data-bs-target="#navbarNavAltMarkup"> 
+
     <span class="navbar-toggler-icon"></span>
+
   </button>
 
   <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
@@ -17,9 +19,14 @@
      </div>
 
    <div class="navbar-nav ms-auto">
+  <% if(!currUser) { %>
       <a class="nav-link" href="/signup">Sign up</a>
     <a class="nav-link" href="/login">Login</a>
+   <% } %>
+
+    <% if(currUser) {%>
      <a class="nav-link" href="/logout">Logout</a>
+      <% } %>
    </div>
 </div>
 </div>

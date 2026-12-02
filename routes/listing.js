@@ -5,14 +5,10 @@ const Listing=require("../models/listing.js");
 // const ExpressError=require("../utils/ExpressError.js");
 // const {listingSchema,reviewSchema}=require("../schema.js");
 const {isLoggedIn,isOwner,validateListing}=require("../middleware.js");
+const listingController=require("../controllers/listing.js");
 
 //  Index Route
-router.get("/",wrapAsync(async (req,res)=>{
-    const allListing=await Listing.find({});
-    // console.log(allListing);
-    res.render("listings/index.ejs",{allListing});
-})
-);
+router.get("/",wrapAsync(listingController.index));
 
 // New Route
 router.get("/new",isLoggedIn,(req,res)=>{
@@ -23,7 +19,13 @@ router.get("/new",isLoggedIn,(req,res)=>{
 // Show Route
 router.get("/:id",wrapAsync(async(req,res)=>{
     let {id}=req.params;
-    let listingdata= await Listing.findById(id).populate("reviews").populate("owner");
+    let listingdata= await Listing.findById(id).populate({
+        path:"reviews",
+        populate:{
+            path:"author",
+        },
+    })
+    .populate("owner");
     if(!listingdata){
         req.flash("error","Listing you requested for does not exist!");
         res.redirect("/listings");

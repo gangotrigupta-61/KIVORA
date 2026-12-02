@@ -18,11 +18,10 @@
          <p class="card-text"> <%= listingdata.country %> </p>
   </div>
  </div>
- </div>
-
- <div class="row">
-  <div class="col-6 offset-3">
-   
+ 
+<br>
+ 
+   <%if(currUser && listingdata.owner._id.equals(currUser._id)) {%>
     <div class="btns">
      <a href="/listings/<%=listingdata._id%>/edit" class="btn btn-dark add-btn">Edit</a>
 
@@ -30,9 +29,12 @@
      <button class="btn btn-dark">Delete</button>
    </form>
   </div>
+ <% } %>
 
- 
+
+<div class="col-8 offset-3 mb-3">
    <hr/>
+     <% if(currUser) { %>
    <h4>Leave a Review</h4>
 
    <form action="/listings/<%=listingdata._id%>/reviews" method="post" novalidate class="needs-validation">
@@ -45,21 +47,20 @@
     <div class="mb-3 mt-3">
       <label for="comment" class="form-label">Comments</label>
       <textarea name="review[comment]" id="comment" cols="40" rows="5" class="form-control" required></textarea>
-      <div class="invalid-feedback">
-        Please add some comments for review.
-      </div>
+      <div class="invalid-feedback">Please add some comments for review.    </div>
     </div>
     
      <button class="btn btn-outline-dark">Submit</button>
    </form> 
    <hr/>
+   <% } %>
 
    <h4>ALL Reviews:</h4>
    <div class="row">
     <% for(review of listingdata.reviews) { %>
       <div class="card col-5 mb-3 ms-3">
         <div class="card-body">
-          <h5 class="card-title">Jane Doe</h5>
+          <h5 class="card-title">@<%= review.author.username %></h5>
           <p class="card-text"><%= review.comment %></p>
            <p class="card-text"><%= review.rating %> stars</p>
 

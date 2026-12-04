@@ -6,15 +6,28 @@ const passport=require("passport");
 const {saveRedirectUrl}=require("../middleware.js");
 const userController=require("../controllers/users.js");
 
-router.get("/signup",userController.rendersignupForm);
+router
+.route("/signup")
+.get(userController.rendersignupForm)
+.post(wrapAsync(userController.signup));
 
-router.post("/signup",wrapAsync(userController.signup));
+// router.get("/signup",userController.rendersignupForm);
+// router.post("/signup",wrapAsync(userController.signup));
 
-router.get("/login",userController.renderLoginform);
 
-router.post("/login",saveRedirectUrl,
+router
+.route("/login")
+.get(userController.renderLoginform)
+.post(saveRedirectUrl,
    passport.authenticate("local",{failureRedirect:"/login",failureFlash:true,}),userController.Login
 );
+
+
+// router.get("/login",userController.renderLoginform);
+
+// router.post("/login",saveRedirectUrl,
+//    passport.authenticate("local",{failureRedirect:"/login",failureFlash:true,}),userController.Login
+// );
 
 router.get("/logout",userController.Logout);
 

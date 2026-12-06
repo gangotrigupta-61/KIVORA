@@ -15,17 +15,22 @@ const listingSchema=new schema({
     //    set:(v)=> v ==="" ? "https://images.pexels.com/photos/36676879/pexels-photo-36676879.jpeg?cs=srgb&dl=pexels-aksinfo7-36676879.jpg&fm=jpg" : v,
     // },
 
-    image: {
-    filename: {
-      type: String,
-    //   default: "listingimage"
-    default:"https://images.pexels.com/photos/36676879/pexels-photo-36676879.jpeg?cs=srgb&dl=pexels-aksinfo7-36676879.jpg&fm=jpg",
-      set:(v)=> v ==="" ? "https://images.pexels.com/photos/36676879/pexels-photo-36676879.jpeg?cs=srgb&dl=pexels-aksinfo7-36676879.jpg&fm=jpg" : v,
-    },
-    url: {
-      type: String,
-      // required: true
-    }
+  //   image: {
+  //   filename: {
+  //     type: String,
+  //   //   default: "listingimage"
+  //   default:"https://images.pexels.com/photos/36676879/pexels-photo-36676879.jpeg?cs=srgb&dl=pexels-aksinfo7-36676879.jpg&fm=jpg",
+  //     set:(v)=> v ==="" ? "https://images.pexels.com/photos/36676879/pexels-photo-36676879.jpeg?cs=srgb&dl=pexels-aksinfo7-36676879.jpg&fm=jpg" : v,
+  //   },
+  //   url: {
+  //     type: String,
+  //     // required: true
+  //   }
+  // },
+
+  image: {
+    url:String,
+    filename:String,
   },
 
     price:{

@@ -67,8 +67,13 @@ const listingSchema=new schema({
       type:[Number],
       required:true
     }
-  }
+  },
+  // category:{
+  //   type:String,
+  //   enum:["mountains","arctic","farms"]
+  // }
 });
+
 
 listingSchema.post("findOneAndDelete",async(listing)=>{
   if (listing){

@@ -26,6 +26,22 @@ body{
     color:#222  !important
 }
 
+@media (max-width: 767px) {
+    .navbar-collapse {
+        background-color: white;
+        padding: 1rem 1.5rem;
+        margin-top: 0.75rem; /* Separates the dropdown from the 5rem navbar top row */
+        border-top: 1px solid #f0f0f0;
+        border-bottom: 1px solid #dee2e6;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-collapse .nav-link {
+        padding: 0.6rem 0; /* Adds vertical breathing room between links */
+    }
+}
+
+
 /* FOOTER STYLING */
 
 .f-info-Links a{
@@ -60,7 +76,7 @@ body{
 .listing-card{
     border:none !important;
     margin-bottom: 2rem;
-    width:15rem;
+    /* width:15rem; */
 }
 
 .card-img-top{
@@ -117,8 +133,7 @@ body{
 }
 
 /* Map */
-#map { 
-    height: 400px;
-    width: 80vh;
-    
+#map {
+  height: 400px;
+  width: 100%;
 }

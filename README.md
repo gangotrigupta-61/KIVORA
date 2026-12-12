@@ -1,148 +1,237 @@
-# KIVORA
+# KIVORA 🏡
 
-KIVORA is a server-rendered property-listing application built with Node.js,
-Express, MongoDB, Mongoose, and EJS. It allows users to browse listings,
-create new listings, view listing details, edit existing listings, and delete
-listings.
+KIVORA is a server-rendered property listing platform built with Node.js and Express. Users can discover listings, create and manage properties, upload images, view locations on a Mapbox map, and leave reviews.
 
-## Features
+## ✨ Features
 
-- View all available listings
-- View an individual listing and its details
-- Create a new listing
-- Edit an existing listing
-- Delete a listing
-- Seed MongoDB with sample listing data
-- Use method override to support PUT and DELETE requests from HTML forms
+- User registration, login, logout, and session persistence
+- Create, edit, and delete property listings
+- Owner-only listing authorization
+- Cloudinary image uploads
+- Mapbox geocoding and interactive maps
+- User reviews with star ratings
+- Review author authorization
+- Flash success and error messages
+- Joi server-side validation
+- Bootstrap-based responsive interface
+- Total-price display toggle with tax information
+- Automatic cleanup of reviews when a listing is deleted
 
-## Technology Stack
+## 🛠 Technology Stack
 
-- **Runtime:** Node.js
-- **Web framework:** Express 5
-- **Database:** MongoDB
-- **ODM:** Mongoose
-- **Templating engine:** EJS
-- **HTTP method support:** method-override
+| Area | Technology |
+|---|---|
+| Runtime | Node.js |
+| Server | Express 5 |
+| Database | MongoDB, Mongoose |
+| Authentication | Passport, passport-local-mongoose |
+| Sessions | express-session, connect-mongo |
+| Templates | EJS, ejs-mate |
+| Validation | Joi |
+| Image Storage | Cloudinary, Multer |
+| Maps | Mapbox SDK and Mapbox GL JS |
+| UI | Bootstrap 5, Font Awesome |
+| Environment Variables | dotenv |
 
-## Prerequisites
-
-Install the following before running the application:
+## 📋 Prerequisites
 
 - Node.js and npm
-- MongoDB Community Server running locally
+- A MongoDB Atlas database or MongoDB-compatible session store
+- A Cloudinary account
+- A Mapbox access token
+- Internet access for external assets and services
 
-The application currently connects to:
+The package metadata specifies Node.js `v24.18.0`.
 
-```text
-mongodb://127.0.0.1:27017/kivora
+## 🚀 Installation
+
+```bash
+npm install
 ```
 
-## Installation
+Create a `.env` file in the project root:
 
-1. Clone or download the project.
-2. Open a terminal in the project directory.
-3. Install the dependencies:
+```env
+ATLASDB_URL=mongodb+srv://username:password@cluster/database
+SECRET=your-long-random-session-secret
+CLOUD_NAME=your-cloudinary-name
+CLOUD_API_KEY=your-cloudinary-api-key
+CLOUD_API_SECRET=your-cloudinary-api-secret
+MAP_TOKEN=your-mapbox-access-token
+```
 
-   ```bash
-   npm install
-   ```
+Never commit the `.env` file or any real credentials.
 
-4. Make sure MongoDB is running locally.
-
-## Running the Application
-
-Start the Express server with:
+## ▶️ Running the Application
 
 ```bash
 node app.js
 ```
 
-The application listens on port `8080`. Open the following URL in a browser:
+The server listens on:
 
 ```text
 http://localhost:8080
 ```
 
-The main listings page is available at:
+Open:
 
 ```text
 http://localhost:8080/listings
 ```
 
-## Loading Sample Data
+## 🗺 Application Routes
 
-The project includes sample listing data in `init/data.js`. To clear the
-existing `Listing` documents and insert the sample data, run:
+### Listings
+
+| Method | Route | Description | Access |
+|---|---|---|---|
+| `GET` | `/listings` | Display all listings | Public |
+| `GET` | `/listings/new` | Display listing form | Logged in |
+| `POST` | `/listings` | Create a listing | Logged in |
+| `GET` | `/listings/:id` | Display listing details | Public |
+| `GET` | `/listings/:id/edit` | Display edit form | Listing owner |
+| `PUT` | `/listings/:id` | Update listing | Listing owner |
+| `DELETE` | `/listings/:id` | Delete listing | Listing owner |
+
+### Reviews
+
+| Method | Route | Description | Access |
+|---|---|---|---|
+| `POST` | `/listings/:id/reviews` | Add a review | Logged in |
+| `DELETE` | `/listings/:id/reviews/:reviewId` | Delete a review | Review author |
+
+### Users
+
+| Method | Route | Description |
+|---|---|---|
+| `GET` | `/signup` | Display registration form |
+| `POST` | `/signup` | Register and log in a user |
+| `GET` | `/login` | Display login form |
+| `POST` | `/login` | Authenticate a user |
+| `GET` | `/logout` | Log out the current user |
+
+## 🧱 Project Structure
+
+```text
+KIVORA/
+├── app.js                  # Application setup and middleware
+├── cloudConfig.js          # Cloudinary and Multer configuration
+├── schema.js               # Joi validation schemas
+├── middleware.js           # Authentication and authorization guards
+├── controllers/
+│   ├── listings.js         # Listing operations
+│   ├── reviews.js          # Review operations
+│   └── users.js            # Authentication operations
+├── models/
+│   ├── listing.js          # Listing schema
+│   ├── review.js           # Review schema
+│   └── user.js             # User schema
+├── routes/
+│   ├── listing.js          # Listing routes
+│   ├── review.js           # Review routes
+│   └── user.js             # Authentication routes
+├── views/
+│   ├── layouts/            # Shared EJS layout
+│   ├── includes/           # Navbar, footer, and flash partials
+│   ├── listings/           # Listing templates
+│   └── users/              # Registration and login templates
+├── public/
+│   ├── CSS/                # Application styles
+│   └── js/                 # Map and form scripts
+├── init/
+│   ├── index.js            # Database seed runner
+│   └── data.js             # Sample listing data
+└── utils/
+    ├── ExpressError.js     # Custom HTTP error
+    └── wrapAsync.js        # Async route wrapper
+```
+
+## 🗃 Data Models
+
+### Listing
+
+- `title`
+- `description`
+- `image.url`
+- `image.filename`
+- `price`
+- `location`
+- `country`
+- `geometry.type`
+- `geometry.coordinates`
+- `owner`
+- `reviews`
+
+### Review
+
+- `comment`
+- `rating` from `1` to `5`
+- `createdAt`
+- `author`
+
+### User
+
+- `username`
+- `email`
+- Password and authentication fields managed by `passport-local-mongoose`
+
+## 🌱 Sample Data
+
+The seed script is available at:
 
 ```bash
 node init/index.js
 ```
 
-> **Warning:** The seed script runs `deleteMany({})` before inserting the
-> sample data. This removes all existing listings from the `kivora` database.
+It connects to `mongodb://127.0.0.1:27017/kivora`, deletes existing listings, and inserts sample listings.
 
-## Application Routes
+> **Warning:** The script removes all documents from the local `Listing` collection before inserting sample records.
 
-| Method | Route | Description |
-|---|---|---|
-| `GET` | `/` | Confirms that the root route is working |
-| `GET` | `/listings` | Displays all listings |
-| `GET` | `/listings/new` | Displays the new-listing form |
-| `POST` | `/listings` | Creates a listing |
-| `GET` | `/listings/:id` | Displays one listing |
-| `GET` | `/listings/:id/edit` | Displays the edit form |
-| `PUT` | `/listings/:id` | Updates a listing |
-| `DELETE` | `/listings/:id` | Deletes a listing |
+## ⚙️ Available npm Scripts
 
-HTML forms use `method-override` with the `_method` query parameter to submit
-the `PUT` and `DELETE` operations.
+No application `start` script is currently configured.
 
-## Listing Data Model
-
-Each listing contains:
-
-| Field | Type | Required |
-|---|---|---|
-| `title` | String | Yes |
-| `description` | String | No |
-| `image.filename` | String | No |
-| `image.url` | String | No |
-| `price` | Number | Yes |
-| `location` | String | Yes |
-| `country` | String | Yes |
-
-If no image filename is supplied, the model provides a default image URL.
-
-## Project Structure
-
-```text
-KIVORA/
-├── app.js                  # Express application and route definitions
-├── init/
-│   ├── data.js             # Sample listing data
-│   └── index.js            # Database seed script
-├── models/
-│   └── listing.js          # Mongoose Listing schema and model
-├── views/
-│   └── listings/
-│       ├── edit.ejs        # Edit-listing form
-│       ├── index.ejs       # All-listings page
-│       ├── new.ejs         # New-listing form
-│       └── show.ejs        # Listing details page
-├── package.json
-├── package-lock.json
-└── .gitignore
+```json
+"scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1"
+}
 ```
 
-## Available npm Scripts
+Automated tests are not currently implemented.
 
-There is currently no start script configured in `package.json`, so use
-`node app.js` to start the application. The existing `test` script is the
-default placeholder and does not run automated tests.
+## 🤝 Contributing
 
-## Notes
+Contributions are welcome and appreciated.
 
-- The application currently uses a local MongoDB connection string directly in
-  the source code.
-- Authentication, authorization, image uploads, centralized error handling,
-  and automated tests are not currently implemented.
+1. Fork the repository.
+2. Create a feature branch:
+
+   ```bash
+   git switch -c feature/your-feature-name
+   ```
+
+3. Make your changes and test them locally.
+4. Commit your work with a clear message.
+5. Open a pull request describing the problem, solution, and testing performed.
+
+Please keep contributions focused, preserve the existing MVC structure, and avoid committing credentials or environment files.
+
+## ⚠️ Current Implementation Notes
+
+- Session data is stored in MongoDB.
+- Listing owners and review authors cannot edit or delete content owned by another user.
+- Listing locations are geocoded into GeoJSON coordinates with Mapbox.
+- Listing image uploads require a working Cloudinary configuration.
+- Listing updates can upload a replacement image.
+- The seed script uses a fixed owner Object ID and a separate local MongoDB URL.
+- The navbar search control is currently presentation-only.
+- Privacy and Terms footer links do not have matching routes.
+- No automated test suite is currently configured.
+- Authentication UI text is inherited from the original Wanderlust-style branding.
+
+## 💙 Thank You
+
+Thank you for exploring KIVORA and supporting this project. Your feedback, bug reports, ideas, and pull requests help make the project better.
+
+**Open for contributions — everyone is welcome to build with KIVORA!**

@@ -12,7 +12,6 @@ const mongoose=require("mongoose");
 const path=require("path");
 const ejsMate=require("ejs-mate");
 
-
  const dbUrl= process.env.ATLASDB_URL;
 
 // const wrapAsync=require("./utils/wrapAsync.js");
